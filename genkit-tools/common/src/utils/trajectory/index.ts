@@ -14,6 +14,12 @@
  * limitations under the License.
  */
 
+export {
+  toAtifTrajectory,
+  type AtifExportResult,
+  type AtifMediaFile,
+  type ToAtifTrajectoryOptions,
+} from './atif-export.js';
 export { extractTrajectoryFromTrace } from './extract.js';
 export {
   extractTrajectoryFromTraces,
