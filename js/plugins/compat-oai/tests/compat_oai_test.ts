@@ -1111,6 +1111,8 @@ describe('toOpenAiRequestBody', () => {
             type: 'function',
             function: {
               name: 'tellAFunnyJoke',
+              description:
+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
               parameters: {
                 type: 'object',
                 properties: { topic: { type: 'string' } },
@@ -1208,6 +1210,8 @@ describe('toOpenAiRequestBody', () => {
             type: 'function',
             function: {
               name: 'tellAFunnyJoke',
+              description:
+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
               parameters: {
                 type: 'object',
                 properties: { topic: { type: 'string' } },
@@ -1303,6 +1307,8 @@ describe('toOpenAiRequestBody', () => {
             type: 'function',
             function: {
               name: 'tellAFunnyJoke',
+              description:
+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
               parameters: {
                 type: 'object',
                 properties: { topic: { type: 'string' } },
@@ -1398,6 +1404,8 @@ describe('toOpenAiRequestBody', () => {
             type: 'function',
             function: {
               name: 'tellAFunnyJoke',
+              description:
+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
               parameters: {
                 type: 'object',
                 properties: { topic: { type: 'string' } },
@@ -1552,6 +1560,8 @@ describe('toOpenAiRequestBody', () => {
           type: 'function',
           function: {
             name: 'tellAFunnyJoke',
+            description:
+              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
             parameters: {
               type: 'object',
               properties: { topic: { type: 'string' } },
@@ -1714,6 +1724,8 @@ describe('toOpenAiRequestBody', () => {
           type: 'function',
           function: {
             name: 'tellAFunnyJoke',
+            description:
+              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
             parameters: {
               type: 'object',
               properties: { topic: { type: 'string' } },
@@ -1897,6 +1909,38 @@ describe('toOpenAiRequestBody', () => {
       },
     ]);
     expect(actualOutput.visualDetailLevel).toBeUndefined();
+  });
+
+  it('sends tool descriptions to the model', () => {
+    const request = {
+      messages: [{ role: 'user', content: [{ text: 'Weather in Paris?' }] }],
+      tools: [
+        {
+          name: 'getWeather',
+          description: 'Gets the current weather for a city.',
+          inputSchema: {
+            type: 'object',
+            properties: { city: { type: 'string' } },
+          },
+        },
+      ],
+    } as unknown as GenerateRequest;
+
+    const actualOutput = toOpenAIRequestBody('gpt-4o', request);
+
+    expect(actualOutput.tools).toStrictEqual([
+      {
+        type: 'function',
+        function: {
+          name: 'getWeather',
+          description: 'Gets the current weather for a city.',
+          parameters: {
+            type: 'object',
+            properties: { city: { type: 'string' } },
+          },
+        },
+      },
+    ]);
   });
 });
 
